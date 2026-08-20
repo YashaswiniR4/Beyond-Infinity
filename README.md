@@ -16,10 +16,10 @@ Edge Mysuru Tech Habba is a college-only hackathon where teams receive the probl
 
 | Name | Role |
 |---|---|
-| **Yashaswini R** | To be decided |
 | **Inchara C** | To be decided |
+| **Kishan Gowda U R** | To be decided |
 | **Sourabh Choudhari** | To be decided |
-| **Kishan Gowda** | To be decided |
+| **Yashaswini R** | To be decided |
 
 > Team roles will be finalized after the problem statement is revealed based on the requirements of the solution.
 
