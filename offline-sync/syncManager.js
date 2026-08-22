@@ -1,7 +1,7 @@
 import { isOnline, listenToNetworkChanges } from "./networkStatus.js";
 import { getQueue, markAsSynced } from "./reportQueue.js";
 
-const API_URL = "http://localhost:5000/api/reports";
+const API_URL = "http://10.51.242.7:5000/reports";
 
 export async function syncPendingReports() {
     if (!isOnline()) {
@@ -23,7 +23,16 @@ export async function syncPendingReports() {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(report)
+                body: JSON.stringify({
+                    type: "need",
+                    item: report.need,
+                    quantity: report.quantity,
+                    area_name: report.location,
+                    lat: report.lat ?? null,
+                    lng: report.lng ?? null,
+                    reported_by: report.reported_by ?? "Volunteer",
+                    synced_offline: true
+                })
             });
 
             if (!response.ok) {
@@ -32,7 +41,9 @@ export async function syncPendingReports() {
 
             markAsSynced(report.id);
 
-            console.log(`Report ${report.id} synced successfully.`);
+            console.log(
+                `Report ${report.id} synced successfully.`
+            );
         } catch (error) {
             console.error(
                 `Failed to sync report ${report.id}:`,
