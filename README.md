@@ -1,14 +1,17 @@
-# 🚀 Edge Mysuru Tech Habba 2026
+# 🚀 ReliefMesh AI
 
-## 🏆 Hackathon Project
+## 🏆 Edge Mysuru Tech Habba 2026 — c2cedge BuildReady
 
-This repository contains our project developed for **Edge Mysuru Tech Habba 2026 – c2cedge BuildReady**.
+ReliefMesh AI is an AI-powered disaster-response coordination platform built for **Edge Mysuru Tech Habba 2026**.
 
-Edge Mysuru Tech Habba is a college-only hackathon where teams receive the problem statement at the kickoff and build a working solution within the event timeframe.
+The system transforms fragmented disaster reports into actionable decisions by identifying duplicates, calculating priority, detecting resource gaps and conflicts, and recommending suitable response teams.
 
-> **Problem Statement:** Revealed at Hackathon Kickoff  
+A key part of the system is its **offline-first reporting capability**, allowing field volunteers to continue recording reports even when internet connectivity is unavailable.
+
+> **Hackathon:** Edge Mysuru Tech Habba 2026 – c2cedge BuildReady  
 > **Date:** August 22, 2026  
-> **Location:** Mysuru, Karnataka
+> **Location:** Mysuru, Karnataka  
+> **Team:** Beyond Infinity
 
 ---
 
@@ -16,98 +19,92 @@ Edge Mysuru Tech Habba is a college-only hackathon where teams receive the probl
 
 | Name | Role |
 |---|---|
-| **Inchara C** | To be decided |
-| **Kishan Gowda U R** | To be decided |
-| **Sourabh Choudhari** | To be decided |
-| **Yashaswini R** | To be decided |
-
-> Team roles will be finalized after the problem statement is revealed based on the requirements of the solution.
+| **Inchara C** | Frontend |
+| **Kishan Gowda U R** | Backend / Database |
+| **Sourabh Choudhari** | AI / FastAPI |
+| **Yashaswini R** | Offline-First Integration / Testing |
 
 ---
 
 # 🎯 Problem Statement
 
-> **TODO — To be updated after the official problem statement is revealed.**
+Disaster-response information can be fragmented across multiple reports.
 
-### Problem
+Responders need to quickly determine:
 
-The problem statement will be analyzed to identify:
+- Which reports are duplicates
+- Which requests are most urgent
+- Whether available resources are sufficient
+- Where resource shortages exist
+- Whether multiple requests compete for the same resources
+- Which response team should handle a particular request
 
-- The target users
-- Their main pain point
-- Existing challenges
-- Why the problem matters
-- The limitations of current solutions
+Another major challenge is **unreliable connectivity** in disaster-affected areas.
+
+If a volunteer loses internet access while reporting an emergency, the report should not be lost.
+
+### Our Challenge
+
+> **How can responders quickly identify duplication, urgency, resource gaps, conflicts, and the right response team from fragmented disaster reports while continuing to collect reports during connectivity loss?**
 
 ---
 
 # 💡 Our Solution
 
-> **TODO — To be updated after the problem statement is revealed.**
+**ReliefMesh AI** provides an intelligence layer for disaster coordination.
 
-We will build a practical, user-focused solution that directly addresses the identified problem.
+A disaster report enters the system and is processed through multiple analysis modules to produce actionable response information.
 
-Our goal is to create:
+### Five Core Intelligence Functions
 
-- A clear and useful solution
-- A working end-to-end prototype
-- A technically sound implementation
-- Measurable impact
-- A simple and effective user experience
+#### 1. 🔍 Duplicate Detection
 
----
+Identifies potentially repeated or similar disaster reports to reduce duplicate work and unnecessary dispatches.
 
-# ✨ Key Features
+#### 2. 🚨 Priority Analysis
 
-> **TODO — Features will be added after the solution is finalized.**
+Calculates an explainable priority score so responders can focus on the most urgent requests first.
 
-Planned feature categories may include:
+#### 3. 📦 Resource Gap Analysis
 
-- 🔐 User interaction / authentication
-- 🤖 AI-powered functionality
-- 📊 Data processing and visualization
-- ⚡ Real-time or automated functionality
-- 🗄️ Secure data storage
-- 📱 User-friendly interface
+Compares required resources against available resources to identify shortages.
 
-> Only features that are actually implemented will be listed in the final README.
+#### 4. ⚠️ Conflict Detection
+
+Identifies competing demands for limited resources.
+
+#### 5. 👥 Team Recommendation
+
+Recommends a suitable response team based on availability and distance from the affected location.
 
 ---
 
-# 🏗️ How It Works
+# 📡 Offline-First Reporting
 
-The final architecture will depend on the problem statement.
+ReliefMesh is designed to continue working when network connectivity is unavailable.
 
-Initial architecture:
+When a volunteer creates a report while offline:
 
 ```text
-                 ┌─────────────────┐
-                 │      User       │
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │    Frontend     │
-                 │ React / Web UI  │
-                 └────────┬────────┘
-                          │
-                          ▼
-                 ┌─────────────────┐
-                 │ Backend / APIs  │
-                 │    FastAPI      │
-                 └────────┬────────┘
-                          │
-                ┌─────────┴─────────┐
-                ▼                   ▼
-       ┌─────────────────┐  ┌─────────────────┐
-       │ AI / ML / LLM   │  │    Database     │
-       │    Services     │  │   PostgreSQL    │
-       └────────┬────────┘  └────────┬────────┘
-                │                    │
-                └─────────┬──────────┘
-                          ▼
-                 ┌─────────────────┐
-                 │     Result      │
-                 │  / Action /     │
-                 │ Recommendation  │
-                 └─────────────────┘
+🔴 OFFLINE
+    │
+    ▼
+Create Report
+    │
+    ▼
+Local Storage
+    │
+    ▼
+PENDING_SYNC
+    │
+    │
+    │ Connection Restored
+    ▼
+POST /reports
+    │
+    ▼
+Backend
+    │
+    ├──────────► MySQL
+    │
+    └──────────► AI Analysis
