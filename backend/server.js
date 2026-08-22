@@ -351,6 +351,12 @@ app.post("/reports", async (req, res) => {
                     "LOW": "pending",
                 };
 
+                // Pull the numeric score from priority_analysis,
+                // not from the top level (that field doesn't exist there).
+                const priorityScore =
+                    (aiResult.priority_analysis &&
+                        aiResult.priority_analysis.score) || null;
+
                 await pool.query(
                     `UPDATE reports
                      SET
@@ -359,7 +365,7 @@ app.post("/reports", async (req, res) => {
                      WHERE id = ?`,
                     [
                         statusMap[priority] || "pending",
-                        aiResult.priority_score || null,
+                        priorityScore,
                         reportId
                     ]
                 );
@@ -369,7 +375,7 @@ app.post("/reports", async (req, res) => {
                 );
 
                 console.log(
-                    `AI result saved for report ${reportId}`
+                    `AI result saved for report ${reportId} (priority score: ${priorityScore})`
                 );
             }
 
