@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ReliefMesh Offline Test</title>
+</head>
+<body>
+
+    <h1>ReliefMesh Offline Test</h1>
+
+    <p id="status">Checking connection...</p>
+
+    <button id="saveBtn">Save Test Report</button>
+    <button id="showBtn">Show Pending Reports</button>
+
+    <pre id="output"></pre>
+
+    <script type="module">
+        import { isOnline } from "./networkStatus.js";
+        import { addToQueue, getQueue } from "./reportQueue.js";
+        import { syncPendingReports } from "./syncManager.js";
+        const status = document.getElementById("status");
+        const output = document.getElementById("output");
+
+        function updateStatus() {
+            status.textContent = isOnline()
+                ? "🟢 Online"
+                : "🔴 Offline";
+        }
+
+        updateStatus();
+
+        window.addEventListener("online", updateStatus);
+        window.addEventListener("offline", updateStatus);
+
+        document.getElementById("saveBtn").addEventListener("click", () => {
+            const report = {
+                id: crypto.randomUUID(),
+                location: "Area A",
+                need: "food",
+                quantity: 50,
+                people_affected: 100,
+                urgency: "high",
+                createdAt: new Date().toISOString()
+            };
+
+            addToQueue(report);
+
+            output.textContent =
+                "✅ Report saved!\n\n" +
+                JSON.stringify(report, null, 2);
+        });
+
+        document.getElementById("showBtn").addEventListener("click", () => {
+            const reports = getQueue();
+
+            output.textContent =
+                JSON.stringify(reports, null, 2);
+        });
+    </script>
+
+</body>
+</html>
